@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import android.util.Size;
+import  android.util.Size;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -39,7 +39,7 @@ public class AprilTagsOfFunAndJoy {
         visionPortal = builder.build();
     }
 
-    public void Update() {
+    public void update() {
         detectedTags = aprilTagProcessor.getDetections();
     }
 
@@ -47,9 +47,9 @@ public class AprilTagsOfFunAndJoy {
         return detectedTags;
     }
 
-    public AprilTagDetection getTagSpecificId(int id){
+    public AprilTagDetection getTagBySpecificId(int id){
         for (AprilTagDetection detection : detectedTags){
-            if (detection.id == id){
+            if (detection. == id){
                 return detection;
             }
         }
