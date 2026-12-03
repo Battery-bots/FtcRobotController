@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 
 import  android.util.Size;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import java.util.ArrayList;
@@ -16,7 +17,9 @@ import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
+@Disabled
 public class AprilTagsOfFunAndJoy {
+
     private AprilTagProcessor aprilTagProcessor;
     private VisionPortal visionPortal;
     private List<AprilTagDetection> detectedTags = new ArrayList<>();
@@ -32,10 +35,12 @@ public class AprilTagsOfFunAndJoy {
                 .setDrawCubeProjection(true)
                 .setOutputUnits(DistanceUnit.CM, AngleUnit.DEGREES)
                 .build();
+
         VisionPortal.Builder builder = new VisionPortal.Builder();
         builder.setCamera(hwMap.get(WebcamName.class, "Webcam 1"));
         builder.setCameraResolution(new Size(640, 480));
         builder.addProcessor(aprilTagProcessor);
+
         visionPortal = builder.build();
     }
 
@@ -43,13 +48,15 @@ public class AprilTagsOfFunAndJoy {
         detectedTags = aprilTagProcessor.getDetections();
     }
 
+
     public List<AprilTagDetection> getDetectedTags(){
         return detectedTags;
     }
 
+
     public AprilTagDetection getTagBySpecificId(int id){
         for (AprilTagDetection detection : detectedTags){
-            if (detection. == id){
+            if (detection.id == id){
                 return detection;
             }
         }
