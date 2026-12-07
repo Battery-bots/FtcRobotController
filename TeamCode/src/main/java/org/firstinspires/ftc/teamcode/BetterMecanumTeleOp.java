@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
 
 /*
@@ -19,6 +20,7 @@ public class BetterMecanumTeleOp extends OpMode {
     MecanumDrive drive = new MecanumDrive();
     // calls intake object from Intake class
     Intake intake = new Intake();
+    Launcher launcher = new Launcher();
 
     double forward;
     double strafe;
@@ -26,6 +28,8 @@ public class BetterMecanumTeleOp extends OpMode {
     boolean intakeOn = false;
     boolean lastA = false;
     boolean lastB = false;
+    boolean feederOn = false;
+    boolean lastRightTrigger = false;
 
     @Override
     public void init(){
@@ -34,6 +38,7 @@ public class BetterMecanumTeleOp extends OpMode {
         //initializes all motors to the current hardware map
         drive.init(hardwareMap);
         intake.init(hardwareMap);
+        launcher.init(hardwareMap);
     }
 
     @Override
@@ -69,6 +74,7 @@ public class BetterMecanumTeleOp extends OpMode {
         else {
             intake.intakeOff();
         }
+
 
         lastA = gamepad1.a; // variable to track if A button is being held
         lastB = gamepad1.b; // resets yaw (in case of drift)
