@@ -26,10 +26,10 @@ public class BetterMecanumTeleOp extends OpMode {
     double strafe;
     double rotate;
     boolean intakeOn = false;
+    boolean launcherOn = false;
     boolean lastA = false;
     boolean lastB = false;
-    boolean feederOn = false;
-    boolean lastRightTrigger = false;
+    boolean lastX = false;
 
     @Override
     public void init(){
@@ -53,12 +53,22 @@ public class BetterMecanumTeleOp extends OpMode {
             intakeOn = !intakeOn;
         }
 
+        if (gamepad1.x && !lastX) {
+            launcherOn = !launcherOn;
+        }
+
         // manually resets orientation if drifting
         if (gamepad1.b && !lastB) {
 
             drive.resetOrientation();
 
         }
+
+        // right trigger hold on/off feeder
+        if(gamepad1.right_trigger > 0)
+            launcher.feederOn();
+        else
+            launcher.feederOff();
 
 
         // Toggles intake
@@ -75,9 +85,18 @@ public class BetterMecanumTeleOp extends OpMode {
             intake.intakeOff();
         }
 
+        // Toggle launcher
+        if (launcherOn) {
+            launcher.launcherOn();
+        }
+        else {
+            launcher.launcherOff();
+        }
+
 
         lastA = gamepad1.a; // variable to track if A button is being held
         lastB = gamepad1.b; // resets yaw (in case of drift)
+        lastX = gamepad1.x; // tracks if X button is held
 
         // function for mecanum drive
         drive.driveFieldRelative(forward, strafe, rotate);
