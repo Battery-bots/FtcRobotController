@@ -9,6 +9,7 @@ public class Launcher {
     private DcMotor feederMotor, leftLauncher, rightLauncher;
     double maxPower = 1.0;
 
+    // Initializes launcher motors
     public void init(HardwareMap hwMap){
 
         feederMotor = hwMap.get(DcMotor.class, "feeder_motor");
