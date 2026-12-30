@@ -24,11 +24,13 @@ public class Launcher {
 
     }
 
+    // Sets launcher power On
     public void launcherOn(){
         leftLauncher.setPower(maxPower);
         rightLauncher.setPower(maxPower);
     }
 
+    // launcher power off
     public void launcherOff(){
         leftLauncher.setPower(0);
         rightLauncher.setPower(0);
